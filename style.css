@@ -1,0 +1,318 @@
+/* =========================================================================
+   CUSTOM STYLES & OVERRIDES — WEBSITE RESMI DESA WATUDAMBO
+   Melengkapi Tailwind CSS (CDN / Build) untuk tipografi, palet warna,
+   animasi, scrollbar, dan responsivitas komponen.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --desa-primary: #064E3B;       /* Emerald 900 */
+  --desa-primary-hover: #047857; /* Emerald 700 */
+  --desa-accent: #D97706;        /* Amber 600 */
+  --desa-accent-light: #FBBF24;  /* Amber 400 */
+  --desa-surface: #F8FAFC;       /* Slate 50 */
+  --desa-border: #E2E8F0;        /* Slate 200 */
+  --desa-text: #0F172A;          /* Slate 900 */
+  --desa-muted: #64748B;         /* Slate 500 */
+}
+
+/* =========================================================================
+   1. BASE & TYPOGRAPHY
+   ========================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--desa-text);
+  background-color: var(--desa-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.font-heading,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* =========================================================================
+   2. CUSTOM COLOR UTILITIES (FALLBACK JIKA TIDAK PAKAI TAILWIND CONFIG)
+   ========================================================================= */
+.bg-desa-primary {
+  background-color: var(--desa-primary) !important;
+}
+
+.hover\:bg-desa-primary:hover {
+  background-color: var(--desa-primary) !important;
+}
+
+.text-desa-primary {
+  color: var(--desa-primary) !important;
+}
+
+.hover\:text-desa-primary:hover {
+  color: var(--desa-primary) !important;
+}
+
+.border-desa-primary {
+  border-color: var(--desa-primary) !important;
+}
+
+.bg-desa-surface {
+  background-color: var(--desa-surface) !important;
+}
+
+/* =========================================================================
+   3. CUSTOM SCROLLBAR
+   ========================================================================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Container Riwayat Hukum Tua agar rapi saat di-scroll */
+#render-riwayat-hukum-tua {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* =========================================================================
+   4. NAVBAR & HERO ENHANCEMENTS
+   ========================================================================= */
+header.sticky,
+nav.sticky {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-pattern {
+  background-color: var(--desa-primary);
+  background-image:
+    radial-gradient(at 85% 15%, rgba(251, 191, 36, 0.14) 0px, transparent 50%),
+    radial-gradient(at 10% 85%, rgba(16, 185, 129, 0.22) 0px, transparent 55%);
+}
+
+/* =========================================================================
+   5. CARDS, IMAGES & HOVER TRANSITIONS
+   ========================================================================= */
+article,
+.shadow-xs,
+.shadow-sm {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  transition: transform 0.35s ease;
+}
+
+/* =========================================================================
+   6. TABLES (KEPENDUDUKAN, AGAMA, SARPRAS & ADMIN PENGADUAN)
+   ========================================================================= */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table thead th {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+/* =========================================================================
+   7. FORM INPUTS, SELECTS, TEXTAREAS & FILE UPLOAD
+   ========================================================================= */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+select,
+textarea {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--desa-primary);
+  box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.12);
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.375rem 0.85rem;
+  border: 1px solid #CBD5E1;
+  border-radius: 0.5rem;
+  background-color: #FFFFFF;
+  color: var(--desa-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   8. TABS & INTERACTIVE PILLS
+   ========================================================================= */
+.gov-tab,
+.news-tab,
+.kkt-tab,
+.admin-tab-btn {
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+/* =========================================================================
+   9. MODALS & OVERLAY ANIMATIONS
+   ========================================================================= */
+#news-modal,
+#complaint-modal {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fadeInOverlay 0.2s ease-out;
+}
+
+#news-modal > div,
+#complaint-modal > div {
+  animation: scaleUpModal 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#modal-news-body,
+#render-sejarah-desa,
+#render-narasi-agama {
+  white-space: pre-line;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUpModal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================================
+   10. LINE CLAMP UTILITIES
+   ========================================================================= */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   11. PRINT STYLES (UNTUK CETAK DATA KEPENDUDUKAN / TIKET PENGADUAN)
+   ========================================================================= */
+@media print {
+  header,
+  nav,
+  footer,
+  #mobile-menu,
+  .admin-tab-btn,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .shadow-xs,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+}

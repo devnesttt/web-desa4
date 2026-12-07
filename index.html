@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Resmi Desa Watudambo & KKT UNSRAT 150</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            desa: {
+              primary: '#064E3B',
+              dark: '#022C22',
+              accent: '#D97706',
+              surface: '#F8FAFC',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-900 selection:text-white flex flex-col min-h-screen">
+
+  <!-- ==================== TOP OFFICIAL BAR ==================== -->
+  <div class="bg-desa-dark text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900/60">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+        <span>Portal Informasi & Pelayanan Publik Resmi Pemerintah Desa Watudambo</span>
+      </div>
+      <div class="flex items-center gap-4 text-emerald-200/80">
+        <span class="hidden md:flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> Senin – Jumat: 08.00 – 16.00 WITA</span>
+        <button onclick="openAdminPortal()" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-semibold cursor-pointer">
+          <i data-lucide="lock" class="w-3 h-3"></i>
+          <span id="top-admin-label">Login Perangkat Desa</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Logo Desa -->
+        <button onclick="switchMainView('desa', 'beranda')" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-desa-primary flex items-center justify-center text-amber-400 shadow-sm group-hover:bg-emerald-800 transition-colors">
+            <i data-lucide="landmark" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          </div>
+          <div>
+            <span class="block font-heading font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-none">
+              DESA WATUDAMBO
+            </span>
+            <span class="block text-[11px] sm:text-xs font-medium text-emerald-800 mt-1">
+              Kec. Kauditan • Kab. Minahasa Utara
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-1">
+          <button onclick="switchMainView('desa', 'beranda')" class="px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-desa-primary hover:bg-emerald-50/70 transition-colors cursor-pointer">
+            Beranda
+          </button>
+          <button onclick="switchMainView('desa', 'profil')" class="px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-desa-primary hover:bg-emerald-50/70 transition-colors cursor-pointer">
+            Profil & Potensi
+          </button>
+          <button onclick="switchMainView('desa', 'kependudukan')" class="px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-desa-primary hover:bg-emerald-50/70 transition-colors cursor-pointer">
+            Kependudukan & Sarpras
+          </button>
+          <button onclick="switchMainView('desa', 'pemerintahan')" class="px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-desa-primary hover:bg-emerald-50/70 transition-colors cursor-pointer">
+            Pemerintahan
+          </button>
+          <button onclick="switchMainView('desa', 'berita')" class="px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-desa-primary hover:bg-emerald-50/70 transition-colors cursor-pointer">
+            Berita
+          </button>
+          <button onclick="switchMainView('desa', 'pengaduan')" class="px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-desa-primary hover:bg-emerald-50/70 transition-colors cursor-pointer">
+            Pengaduan
+          </button>
+
+          <div class="h-5 w-px bg-slate-200 mx-1.5"></div>
+
+          <button
+            id="btn-kkt-desktop"
+            onclick="switchMainView('kkt')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-desa-primary text-white hover:bg-emerald-800 shadow-sm transition-all cursor-pointer border border-emerald-800"
+          >
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i>
+            <span>KKT UNSRAT 150</span>
+          </button>
+        </nav>
+
+        <!-- Mobile / Tablet Hamburger Button -->
+        <div class="flex items-center gap-2 xl:hidden">
+          <button
+            onclick="switchMainView('kkt')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-desa-primary border border-emerald-200"
+          >
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span>KKT 150</span>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="Buka Menu Navigasi"
+            class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none"
+          >
+            <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
+            <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <button onclick="switchMainView('desa', 'beranda'); closeMobileMenu();" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+        <i data-lucide="home" class="w-4 h-4 text-emerald-700"></i> Beranda
+      </button>
+      <button onclick="switchMainView('desa', 'profil'); closeMobileMenu();" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+        <i data-lucide="book-open" class="w-4 h-4 text-emerald-700"></i> Profil, Sejarah & Potensi
+      </button>
+      <button onclick="switchMainView('desa', 'kependudukan'); closeMobileMenu();" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-700"></i> Data Kependudukan & Sarpras
+      </button>
+      <button onclick="switchMainView('desa', 'pemerintahan'); closeMobileMenu();" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+        <i data-lucide="users" class="w-4 h-4 text-emerald-700"></i> Struktur Pemerintahan
+      </button>
+      <button onclick="switchMainView('desa', 'berita'); closeMobileMenu();" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+        <i data-lucide="newspaper" class="w-4 h-4 text-emerald-700"></i> Berita & Pengumuman
+      </button>
+      <button onclick="switchMainView('desa', 'pengaduan'); closeMobileMenu();" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50">
+        <i data-lucide="message-square-warning" class="w-4 h-4 text-emerald-700"></i> Pengaduan Masyarakat
+      </button>
+      <div class="pt-2 space-y-2">
+        <button onclick="switchMainView('kkt'); closeMobileMenu();" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-desa-primary text-white">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i>
+          <span>Profil & Dokumentasi KKT UNSRAT 150</span>
+        </button>
+        <button onclick="openAdminPortal(); closeMobileMenu();" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>Portal Admin Perangkat Desa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PORTAL UTAMA DESA WATUDAMBO                                   -->
+  <!-- ===================================================================== -->
+  <main id="view-desa" class="flex-grow fade-in">
+
+    <!-- 1. HERO SECTION -->
+    <section id="beranda" class="relative bg-gradient-to-br from-desa-dark via-desa-primary to-emerald-900 text-white overflow-hidden">
+      <div class="hero-dot-pattern absolute inset-0 opacity-10"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>Kecamatan Kauditan • Kabupaten Minahasa Utara • Sulawesi Utara</span>
+          </div>
+
+          <h1 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            Selamat Datang di Portal Resmi <span class="text-amber-400">Desa Watudambo</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-emerald-100 leading-relaxed max-w-2xl">
+            Media informasi transparan, data kependudukan dan potensi desa, pelayanan administrasi masyarakat, serta wadah aspirasi warga demi mewujudkan Desa Watudambo yang maju, mandiri, dan sejahtera.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a href="#profil" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-sm transition-all">
+              <span>Jelajahi Profil & Potensi</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#kependudukan" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm transition-all">
+              <i data-lucide="users" class="w-4 h-4 text-amber-300"></i>
+              <span>Data Kependudukan</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mt-12 pt-10 border-t border-white/15">
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-5">
+            <p id="hero-stat-jiwa" class="text-2xl sm:text-3xl font-heading font-bold text-amber-400">2.309 Jiwa</p>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Total Penduduk Tercatat</p>
+          </div>
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-5">
+            <p id="hero-stat-kk" class="text-2xl sm:text-3xl font-heading font-bold text-white">694 KK</p>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Jumlah Kepala Keluarga</p>
+          </div>
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-5">
+            <p class="text-2xl sm:text-3xl font-heading font-bold text-amber-400">11 Wilayah Jaga</p>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Lingkungan Administratif</p>
+          </div>
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-5">
+            <p class="text-2xl sm:text-3xl font-heading font-bold text-white">0–300 mdpl</p>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Desa Pesisir hingga Perbukitan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1B. SAMBUTAN HUKUM TUA -->
+    <section class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-sm">
+              <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-desa-primary to-amber-500 opacity-20 blur-sm"></div>
+              <div class="relative bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 shadow-md aspect-[4/5]">
+                <img
+                  id="sambutan-hukum-tua-foto"
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                  alt="Hukum Tua Desa Watudambo"
+                  onerror="this.src='https://placehold.co/600x750/064E3B/FFFFFF?text=Hukum+Tua'"
+                  class="w-full h-full object-cover object-top"
+                />
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-5 text-white">
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-[11px] font-bold uppercase tracking-wider mb-1">
+                    Hukum Tua Desa Watudambo
+                  </span>
+                  <h3 id="sambutan-hukum-tua-nama" class="font-heading font-bold text-lg sm:text-xl">ASIA DANO, SE</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 text-desa-primary font-semibold text-xs uppercase tracking-wider mb-2">
+              <span class="w-8 h-0.5 bg-amber-500"></span>
+              <span>Sambutan Pimpinan Desa</span>
+            </div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
+              Membangun Desa Watudambo yang Transparan, Harmonis, dan Berdaya Saing
+            </h2>
+
+            <div class="mt-5 space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+              <p>
+                Syalom, Assalamu’alaikum Warahmatullahi Wabarakatuh, Salam Sejahtera bagi kita semua, Om Swastiastu, Namo Buddhaya, Salam Kebajikan.
+              </p>
+              <p>
+                Puji dan syukur kita panjatkan ke hadirat Tuhan Yang Maha Esa atas berkat dan penyertaan-Nya sehingga Website Resmi <strong>Desa Watudambo</strong> dapat hadir sebagai jembatan informasi dan komunikasi antara Pemerintah Desa dengan seluruh lapisan masyarakat.
+              </p>
+              <p>
+                Melalui portal digital ini, kami berkomitmen untuk menyajikan informasi penyelenggaraan pemerintahan, transparansi data kependudukan dan program pembangunan, pengumuman resmi desa, serta membuka ruang seluas-luasnya bagi warga di seluruh Jaga 1 hingga Jaga 11 untuk menyampaikan aspirasi maupun pengaduan secara cepat dan terukur.
+              </p>
+              <p>
+                Mari kita terus menjaga semangat gotong royong (<em>Mapalus</em>), kerukunan antarwarga, dan partisipasi aktif demi kemajuan Desa Watudambo yang kita cintai bersama.
+              </p>
+            </div>
+
+            <div class="mt-7 pt-6 border-t border-slate-200 flex items-center justify-between flex-wrap gap-4">
+              <div>
+                <p id="sambutan-hukum-tua-nama-bawah" class="font-heading font-bold text-slate-900 text-base">ASIA DANO, SE</p>
+                <p class="text-xs text-slate-500">Hukum Tua Desa Watudambo</p>
+              </div>
+              <span class="text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
+                Pemerintah Desa Watudambo
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROFIL DESA (SEJARAH SINGKAT + RIWAYAT HUKUM TUA TERPISAH, VISI-MISI & POTENSI UNGGULAN) -->
+    <section id="profil" class="py-16 sm:py-20 bg-desa-surface border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <div class="inline-flex items-center gap-2 text-desa-primary font-semibold text-xs uppercase tracking-wider mb-2">
+            <span class="w-8 h-0.5 bg-amber-500"></span>
+            <span>Mengenal Desa Kami</span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+            Profil Desa, Sejarah & Potensi Unggulan Watudambo
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600">
+            Asal-usul sejarah Desa Watudambo, riwayat kepemimpinan Hukum Tua sejak tahun 1888, visi-misi, serta potensi unggulan wilayah pesisir hingga perbukitan.
+          </p>
+        </div>
+
+        <!-- A. SEJARAH SINGKAT & RIWAYAT PEMIMPIN / HUKUM TUA (TERPISAH) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+          <!-- Sejarah Singkat -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-desa-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-heading text-xl font-bold text-slate-900">Sejarah Singkat Desa Watudambo</h3>
+                  <p class="text-xs text-slate-500">Asal-usul "Batu Panjang" & Wilayah Untepan (1865 – 1888)</p>
+                </div>
+              </div>
+              <div id="render-sejarah-desa" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <h4 class="font-heading font-bold text-sm text-slate-900 mb-2">Gambaran Geografis Wilayah</h4>
+              <p id="render-gambaran-desa" class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
+
+          <!-- Riwayat Pemimpin / Hukum Tua Desa Watudambo -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="history" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-heading text-xl font-bold text-slate-900">Riwayat Pemimpin & Hukum Tua</h3>
+                <p class="text-xs text-slate-500">Daftar Tumani dan Hukum Tua Desa Watudambo (1888 – Sekarang)</p>
+              </div>
+            </div>
+
+            <div id="render-riwayat-hukum-tua" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-2"></div>
+          </div>
+        </div>
+
+        <!-- B. VISI & MISI -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-14">
+          <div class="bg-desa-primary text-white p-7 sm:p-10 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest mb-3">
+              Visi Desa Watudambo
+            </span>
+            <blockquote id="render-visi-desa" class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold max-w-4xl mx-auto leading-snug"></blockquote>
+          </div>
+
+          <div class="p-6 sm:p-10">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-6 flex items-center gap-2.5">
+              <i data-lucide="target" class="w-5 h-5 text-amber-600"></i>
+              <span>Misi Pembangunan Desa Watudambo</span>
+            </h3>
+            <div id="render-misi-desa" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- C. POTENSI UNGGULAN & POTENSI FISIK DESA (PERTANIAN, PETERNAKAN, KELAUTAN, EKONOMI, SOSIAL) -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold uppercase tracking-wider mb-3">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Potensi Unggulan Desa Watudambo</span>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+              Keunggulan Komparatif Pesisir hingga Perbukitan (0–300 mdpl)
+            </h3>
+            <p id="render-potensi-pengantar" class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div id="render-potensi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DATA KEPENDUDUKAN, AGAMA, TEMPAT IBADAH & SARANA PRASARANA PUBLIK -->
+    <section id="kependudukan" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- Header & Stempel Waktu Pembaruan Real-Time -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-desa-primary font-semibold text-xs uppercase tracking-wider mb-2">
+              <span class="w-8 h-0.5 bg-amber-500"></span>
+              <span>Demografi & Fasilitas Publik</span>
+            </div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+              Data Kependudukan & Sarana Prasarana Desa
+            </h2>
+            <p id="render-kependudukan-deskripsi" class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <!-- Badge Tanggal Pembaruan Real-Time -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-desa-primary text-xs font-semibold shrink-0 self-start">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-emerald-700">Status Pembaruan Data</span>
+              <span id="render-kependudukan-updated" class="font-bold">Per November 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL 2: JUMLAH & MUTASI PENDUDUK -->
+        <div class="bg-desa-surface rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="px-6 py-4 bg-desa-primary text-white flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-heading font-bold text-base sm:text-lg flex items-center gap-2">
+              <i data-lucide="users" class="w-5 h-5 text-amber-400"></i>
+              <span>Tabel Jumlah & Mutasi Penduduk Desa Watudambo</span>
+            </h3>
+            <span id="render-tabel-penduduk-periode" class="text-xs text-emerald-100 bg-white/10 px-3 py-1 rounded-lg">Periode: Bulan November 2026</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                  <th class="py-3.5 px-4 border-r border-slate-200">Penduduk Awal Bulan</th>
+                  <th class="py-3.5 px-4 border-r border-slate-200">Peristiwa Kependudukan</th>
+                  <th class="py-3.5 px-4 text-center border-r border-slate-200">Laki-laki</th>
+                  <th class="py-3.5 px-4 text-center border-r border-slate-200">Perempuan</th>
+                  <th class="py-3.5 px-4">Penduduk Akhir Bulan</th>
+                </tr>
+              </thead>
+              <tbody id="render-tabel-penduduk-body" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABEL 3: DATA AGAMA PENDUDUK -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-desa-surface rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <h3 class="font-heading font-bold text-base flex items-center gap-2">
+                <i data-lucide="pie-chart" class="w-5 h-5 text-amber-400"></i>
+                <span>Tabel Komposisi Agama Penduduk</span>
+              </h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                    <th class="py-3 px-4 w-12">No</th>
+                    <th class="py-3 px-4">Agama</th>
+                    <th class="py-3 px-4 text-center">Laki-Laki</th>
+                    <th class="py-3 px-4 text-center">Perempuan</th>
+                    <th class="py-3 px-4 text-center">Jumlah</th>
+                  </tr>
+                </thead>
+                <tbody id="render-tabel-agama-body" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-emerald-50/60 rounded-2xl p-6 sm:p-7 border border-emerald-200/80 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-desa-primary text-amber-300 text-xs font-bold uppercase">
+              <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+              <span>Kehidupan Sosial & Keagamaan</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900">
+              Kerukunan Umat Beragama di Desa Watudambo
+            </h3>
+            <p id="render-narasi-agama" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+
+        <!-- GALERI TEMPAT IBADAH DI DESA WATUDAMBO -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-desa-primary font-heading font-bold text-xs uppercase tracking-wider border border-emerald-200">
+              Sarana Peribadatan (Gereja & Masjid)
+            </span>
+            <div class="h-px bg-slate-200 flex-grow"></div>
+          </div>
+          <div id="render-galeri-ibadah" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+        </div>
+
+        <!-- TABEL & GALERI SARANA PRASARANA PENDIDIKAN & KESEHATAN -->
+        <div class="space-y-6 pt-4 border-t border-slate-200">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 font-heading font-bold text-xs uppercase tracking-wider border border-amber-200">
+              Sarana & Prasarana Pendidikan dan Kesehatan
+            </span>
+            <div class="h-px bg-slate-200 flex-grow"></div>
+          </div>
+
+          <div class="bg-desa-surface rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold">
+                  <th class="py-3 px-4 w-12">No</th>
+                  <th class="py-3 px-4">Sarana & Prasarana Publik</th>
+                  <th class="py-3 px-4 text-center w-28">Jumlah</th>
+                  <th class="py-3 px-4">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="render-tabel-sarpras-body" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+
+          <div id="render-galeri-sekolah" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. STRUKTUR PEMERINTAHAN DESA WATUDAMBO -->
+    <section id="pemerintahan" class="py-16 sm:py-20 bg-desa-surface border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-desa-primary font-semibold text-xs uppercase tracking-wider mb-2">
+              <span class="w-8 h-0.5 bg-amber-500"></span>
+              <span>Aparatur & Wilayah</span>
+            </div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+              Struktur Pemerintahan Desa Watudambo
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600">
+              Susunan Perangkat Desa dan Kepala Jaga (Jaga 1 – Jaga 11) yang melayani masyarakat Desa Watudambo.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-white border border-slate-200 self-start">
+            <button onclick="filterGovTab('all')" id="gov-tab-all" class="gov-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-desa-primary text-white shadow-sm transition-all cursor-pointer">
+              Semua Struktur
+            </button>
+            <button onclick="filterGovTab('perangkat')" id="gov-tab-perangkat" class="gov-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Perangkat Desa
+            </button>
+            <button onclick="filterGovTab('jaga')" id="gov-tab-jaga" class="gov-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Kepala Jaga (11)
+            </button>
+          </div>
+        </div>
+
+        <div id="section-perangkat" class="mb-14">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-desa-primary font-heading font-bold text-xs uppercase tracking-wider border border-emerald-200">
+              A. Perangkat Desa
+            </span>
+            <div class="h-px bg-slate-200 flex-grow"></div>
+          </div>
+
+          <div id="grid-pimpinan-inti" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5"></div>
+          <div id="grid-perangkat-lain" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+        </div>
+
+        <div id="section-jaga">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 font-heading font-bold text-xs uppercase tracking-wider border border-amber-200">
+              B. Kepala Jaga (Jaga 1 – Jaga 11)
+            </span>
+            <div class="h-px bg-slate-200 flex-grow"></div>
+          </div>
+
+          <div id="grid-kepala-jaga" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BERITA DAN PENGUMUMAN DESA -->
+    <section id="berita" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-desa-primary font-semibold text-xs uppercase tracking-wider mb-2">
+              <span class="w-8 h-0.5 bg-amber-500"></span>
+              <span>Informasi Terkini</span>
+            </div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+              Berita & Pengumuman Desa
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600">
+              Pengumuman resmi pemerintah desa dan dokumentasi kegiatan masyarakat Desa Watudambo.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start">
+            <button onclick="filterNews('all')" id="news-tab-all" class="news-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-desa-primary text-white transition-all cursor-pointer">
+              Semua
+            </button>
+            <button onclick="filterNews('pengumuman')" id="news-tab-pengumuman" class="news-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Pengumuman
+            </button>
+            <button onclick="filterNews('berita')" id="news-tab-berita" class="news-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+              Berita Desa
+            </button>
+          </div>
+        </div>
+
+        <div id="featured-announcement-wrapper" class="mb-10"></div>
+        <div id="grid-berita" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 6. LAYANAN PENGADUAN MASYARAKAT -->
+    <section id="pengaduan" class="py-16 sm:py-20 bg-desa-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <div class="inline-flex items-center gap-2 text-desa-primary font-semibold text-xs uppercase tracking-wider mb-2">
+              <span class="w-8 h-0.5 bg-amber-500"></span>
+              <span>Suara Warga</span>
+            </div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+              Layanan Pengaduan & Aspirasi Masyarakat
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Laporan yang Anda kirimkan akan langsung tersimpan di server database Pemerintah Desa Watudambo dan dipantau oleh Perangkat Desa.
+            </p>
+
+            <div class="mt-7 space-y-4">
+              <div class="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-slate-200/80">
+                <div class="w-9 h-9 rounded-lg bg-emerald-100 text-desa-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-slate-900">1. Isi Formulir & Lampirkan Bukti</h4>
+                  <p class="text-xs text-slate-600 mt-0.5">Lengkapi identitas, wilayah Jaga, detail kejadian, serta foto bukti jika ada.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-slate-200/80">
+                <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="database" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-slate-900">2. Tersimpan Otomatis ke Sistem Desa</h4>
+                  <p class="text-xs text-slate-600 mt-0.5">Data laporan langsung masuk ke dashboard Perangkat Desa beserta nomor tiket.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-slate-200/80">
+                <div class="w-9 h-9 rounded-lg bg-emerald-100 text-desa-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-slate-900">3. Verifikasi & Tindak Lanjut</h4>
+                  <p class="text-xs text-slate-600 mt-0.5">Perangkat Desa akan meninjau laporan dan menghubungi pelapor melalui WhatsApp.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+              <i data-lucide="send" class="w-5 h-5 text-desa-primary"></i>
+              <span>Formulir Pengaduan Warga Watudambo</span>
+            </h3>
+
+            <form id="form-pengaduan" onsubmit="handleComplaintSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pelapor-nama" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Nama Lengkap Pelapor <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" id="pelapor-nama" required placeholder="Masukkan nama lengkap Anda" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-desa-primary/25 focus:border-desa-primary transition-all" />
+                </div>
+
+                <div>
+                  <label for="pelapor-wa" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Nomor WhatsApp / Telepon <span class="text-red-500">*</span>
+                  </label>
+                  <input type="tel" id="pelapor-wa" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-desa-primary/25 focus:border-desa-primary transition-all" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pelapor-jaga" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Asal Jaga <span class="text-red-500">*</span>
+                  </label>
+                  <select id="pelapor-jaga" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-desa-primary/25 focus:border-desa-primary transition-all">
+                    <option value="">-- Pilih Wilayah Jaga --</option>
+                    <option value="Jaga 1">Jaga 1</option>
+                    <option value="Jaga 2">Jaga 2</option>
+                    <option value="Jaga 3">Jaga 3</option>
+                    <option value="Jaga 4">Jaga 4</option>
+                    <option value="Jaga 5">Jaga 5</option>
+                    <option value="Jaga 6">Jaga 6</option>
+                    <option value="Jaga 7">Jaga 7</option>
+                    <option value="Jaga 8">Jaga 8</option>
+                    <option value="Jaga 9">Jaga 9</option>
+                    <option value="Jaga 10">Jaga 10</option>
+                    <option value="Jaga 11">Jaga 11</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="pelapor-kategori" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Kategori Laporan <span class="text-red-500">*</span>
+                  </label>
+                  <select id="pelapor-kategori" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-desa-primary/25 focus:border-desa-primary transition-all">
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="Infrastruktur">Infrastruktur</option>
+                    <option value="Administrasi">Administrasi</option>
+                    <option value="Keamanan">Keamanan</option>
+                    <option value="Sosial">Sosial</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="pelapor-isi" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Isi Pengaduan / Aspirasi <span class="text-red-500">*</span>
+                </label>
+                <textarea id="pelapor-isi" rows="4" required placeholder="Tuliskan detail laporan, lokasi kejadian, atau aspirasi Anda secara jelas..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-desa-primary/25 focus:border-desa-primary transition-all"></textarea>
+              </div>
+
+              <div>
+                <label for="pelapor-foto" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Upload Bukti Foto <span class="text-slate-400 font-normal">(Opsional)</span>
+                </label>
+                <label for="pelapor-foto" class="flex items-center justify-between gap-3 w-full px-4 py-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 hover:border-desa-primary cursor-pointer transition-colors">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="image-plus" class="w-4 h-4 text-desa-primary shrink-0"></i>
+                    <span id="file-name-preview" class="text-xs sm:text-sm text-slate-500 truncate">
+                      Pilih file foto bukti (JPG, PNG, maks. 5MB)...
+                    </span>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold shrink-0">
+                    Pilih File
+                  </span>
+                </label>
+                <input type="file" id="pelapor-foto" accept="image/*" onchange="updateFileNamePreview(this)" class="hidden" />
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-xs text-slate-500">
+                  Data tersimpan aman di database Pemerintah Desa Watudambo.
+                </p>
+                <button
+                  type="submit"
+                  id="btn-submit-pengaduan"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer disabled:opacity-60"
+                >
+                  <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
+                  <span id="btn-submit-text">Kirim Pengaduan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: LAMAN KHUSUS MAHASISWA KKT UNSRAT 150 POSKO WATUDAMBO         -->
+  <!-- ===================================================================== -->
+  <section id="view-kkt" class="hidden flex-grow fade-in bg-desa-surface">
+    <div class="bg-gradient-to-br from-slate-900 via-desa-dark to-desa-primary text-white py-14 sm:py-20 border-b border-emerald-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <button onclick="switchMainView('desa', 'beranda')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 text-xs sm:text-sm font-medium mb-8 transition-colors cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-amber-400"></i>
+          <span>Kembali ke Portal Desa Watudambo</span>
+        </button>
+
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Universitas Sam Ratulangi • Pengabdian Masyarakat</span>
+          </div>
+
+          <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Mahasiswa <span class="text-amber-400">KKT UNSRAT 150</span> Posko Desa Watudambo
+          </h1>
+
+          <p class="mt-4 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+            Profil tim Mahasiswa Kuliah Kerja Terpadu (KKT) Universitas Sam Ratulangi Angkatan 150 beserta dokumentasi program kerja pengabdian dan digitalisasi bersama Pemerintah dan Warga Desa Watudambo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+      <!-- Struktur Anggota KKT -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
+          <div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Struktur Organisasi Posko Watudambo</h2>
+            <p id="kkt-total-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1">Mahasiswa lintas fakultas Universitas Sam Ratulangi</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="renderKKT('all')" id="kkt-tab-all" class="kkt-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-desa-primary text-white shadow-sm transition-all cursor-pointer">Semua</button>
+            <button onclick="renderKKT('inti')" id="kkt-tab-inti" class="kkt-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-desa-primary transition-all cursor-pointer">Pengurus Inti</button>
+            <button onclick="renderKKT('humas')" id="kkt-tab-humas" class="kkt-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-desa-primary transition-all cursor-pointer">Humas</button>
+            <button onclick="renderKKT('pdd')" id="kkt-tab-pdd" class="kkt-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-desa-primary transition-all cursor-pointer">PDD</button>
+            <button onclick="renderKKT('pelaporan')" id="kkt-tab-pelaporan" class="kkt-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-desa-primary transition-all cursor-pointer">Pelaporan</button>
+            <button onclick="renderKKT('program')" id="kkt-tab-program" class="kkt-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-desa-primary transition-all cursor-pointer">Program</button>
+          </div>
+        </div>
+
+        <div id="kkt-content-container" class="space-y-12"></div>
+      </div>
+
+      <!-- Dokumentasi Kegiatan KKT 150 -->
+      <div class="pt-10 border-t border-slate-200">
+        <div class="mb-8">
+          <div class="inline-flex items-center gap-2 text-desa-primary font-semibold text-xs uppercase tracking-wider mb-2">
+            <span class="w-8 h-0.5 bg-amber-500"></span>
+            <span>Galeri Pengabdian</span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+            Dokumentasi Kegiatan KKT UNSRAT 150
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Catatan visual pelaksanaan program kerja, sosialisasi, dan kegiatan bersama masyarakat Desa Watudambo.
+          </p>
+        </div>
+
+        <div id="kkt-dokumentasi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: PORTAL ADMIN PERANGKAT DESA (CMS & DASHBOARD PENGADUAN)       -->
+  <!-- ===================================================================== -->
+  <section id="view-admin" class="hidden flex-grow fade-in bg-slate-100 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- A. FORM LOGIN PERANGKAT DESA -->
+      <div id="admin-login-box" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+        <div class="bg-desa-primary px-6 py-6 text-white text-center">
+          <div class="w-12 h-12 rounded-2xl bg-white/10 text-amber-400 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="shield" class="w-6 h-6"></i>
+          </div>
+          <h2 class="font-heading text-xl font-bold">Portal Admin Perangkat Desa</h2>
+          <p class="text-xs text-emerald-100 mt-1">Masuk untuk mengelola Pengaduan & Konten Website Desa</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="p-6 sm:p-8 space-y-4">
+          <div id="admin-login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+
+          <div>
+            <label for="admin-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Perangkat Desa</label>
+            <input type="email" id="admin-email" required placeholder="admin@watudambo.desa.id" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-desa-primary/30 focus:border-desa-primary" />
+          </div>
+
+          <div>
+            <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+            <input type="password" id="admin-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-desa-primary/30 focus:border-desa-primary" />
+          </div>
+
+          <button type="submit" id="btn-admin-login" class="w-full py-3.5 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
+            Masuk ke Dashboard
+          </button>
+
+          <button type="button" onclick="switchMainView('desa', 'beranda')" class="w-full py-2.5 text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer">
+            ← Kembali ke Beranda Desa
+          </button>
+        </form>
+      </div>
+
+      <!-- B. DASHBOARD ADMIN LENGKAP -->
+      <div id="admin-dashboard-box" class="hidden space-y-6">
+        <!-- Header Dashboard -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-desa-primary uppercase tracking-wider mb-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Panel Kontrol Pemerintah Desa Watudambo</span>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">
+              Dashboard Pengelolaan Website & Pengaduan
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Login sebagai: <strong id="admin-logged-email" class="text-slate-700">-</strong>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="switchMainView('desa', 'beranda')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Lihat Website</span>
+            </button>
+            <button onclick="handleAdminLogout()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold cursor-pointer">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi Modul Admin -->
+        <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap gap-1.5">
+          <button onclick="switchAdminTab('pengaduan')" id="admin-nav-pengaduan" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-desa-primary text-white shadow-xs cursor-pointer">
+            <i data-lucide="message-square-warning" class="w-4 h-4"></i>
+            <span>Pengaduan Warga</span>
+          </button>
+          <button onclick="switchAdminTab('profil')" id="admin-nav-profil" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Sejarah, Hukum Tua & Potensi</span>
+          </button>
+          <button onclick="switchAdminTab('kependudukan')" id="admin-nav-kependudukan" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>Kependudukan, Ibadah & Sekolah</span>
+          </button>
+          <button onclick="switchAdminTab('pemerintahan')" id="admin-nav-pemerintahan" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Struktur Pemerintahan</span>
+          </button>
+          <button onclick="switchAdminTab('berita')" id="admin-nav-berita" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+            <i data-lucide="newspaper" class="w-4 h-4"></i>
+            <span>Berita & Pengumuman</span>
+          </button>
+          <button onclick="switchAdminTab('kkt')" id="admin-nav-kkt" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>KKT 150 & Dokumentasi</span>
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: PENGADUAN MASYARAKAT ==================== -->
+        <div id="admin-panel-pengaduan" class="admin-panel space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+              <span class="text-xs font-semibold text-slate-500">Total Laporan Masuk</span>
+              <p id="stat-total" class="font-heading text-2xl font-extrabold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+              <span class="text-xs font-semibold text-amber-600">Menunggu Tindak Lanjut</span>
+              <p id="stat-menunggu" class="font-heading text-2xl font-extrabold text-amber-600 mt-1">0</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+              <span class="text-xs font-semibold text-blue-600">Sedang Diproses</span>
+              <p id="stat-diproses" class="font-heading text-2xl font-extrabold text-blue-600 mt-1">0</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+              <span class="text-xs font-semibold text-emerald-700">Selesai Ditangani</span>
+              <p id="stat-selesai" class="font-heading text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 class="font-heading font-bold text-base text-slate-900">Daftar Pengaduan Warga</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="loadComplaintsFromSupabase()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Muat Ulang
+                </button>
+                <button onclick="exportComplaintsCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-desa-primary border border-emerald-200 text-xs font-semibold cursor-pointer">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+                </button>
+                <select id="admin-filter-status" onchange="renderAdminTable()" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium text-slate-700">
+                  <option value="all">Semua Status</option>
+                  <option value="Menunggu">Menunggu</option>
+                  <option value="Diproses">Diproses</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3.5 px-4">Tiket & Tanggal</th>
+                    <th class="py-3.5 px-4">Pelapor & Asal Jaga</th>
+                    <th class="py-3.5 px-4">Kategori & Isi Laporan</th>
+                    <th class="py-3.5 px-4">Bukti Foto</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-complaints-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: SEJARAH, RIWAYAT HUKUM TUA, VISI-MISI & POTENSI ==================== -->
+        <div id="admin-panel-profil" class="admin-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-slate-900">Edit Sejarah, Riwayat Hukum Tua, Visi-Misi & Potensi Unggulan</h3>
+                <p class="text-xs text-slate-500">Perubahan langsung tersimpan ke database dan tampil secara real-time di halaman depan.</p>
+              </div>
+              <button onclick="saveProfilDanPotensi()" id="btn-save-profil" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                <i data-lucide="save" class="w-4 h-4 text-amber-400"></i>
+                <span>Simpan Perubahan Profil & Potensi</span>
+              </button>
+            </div>
+
+            <!-- Sejarah Singkat & Gambaran Geografis -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Sejarah Singkat Desa Watudambo</label>
+                <textarea id="edit-sejarah" rows="7" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Gambaran Geografis Wilayah</label>
+                <textarea id="edit-gambaran" rows="7" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm"></textarea>
+              </div>
+            </div>
+
+            <!-- Riwayat Pemimpin / Hukum Tua -->
+            <div class="pt-4 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-heading font-bold text-base text-slate-900">Daftar Riwayat Pemimpin & Hukum Tua (1888 – Sekarang)</h4>
+                <button type="button" onclick="addRiwayatHukumTuaRow()" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold hover:bg-amber-100 cursor-pointer">
+                  + Tambah Nama Pemimpin
+                </button>
+              </div>
+              <div id="admin-riwayat-ht-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200"></div>
+            </div>
+
+            <!-- Visi & Misi -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-slate-200">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Visi Desa Watudambo</label>
+                <textarea id="edit-visi" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Misi Pembangunan Desa (Pisahkan tiap poin dengan baris baru / Enter)</label>
+                <textarea id="edit-misi" rows="5" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm"></textarea>
+              </div>
+            </div>
+
+            <!-- Pengantar & Kartu Potensi Unggulan -->
+            <div class="pt-4 border-t border-slate-200 space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Pengantar Potensi Unggulan Desa (Pesisir hingga Perbukitan 0–300 mdpl)</label>
+                <textarea id="edit-potensi-pengantar" rows="3" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm"></textarea>
+              </div>
+
+              <h4 class="font-heading font-bold text-base text-slate-900">Kartu Potensi Fisik, Ekonomi & Sosial (Foto & Keterangan)</h4>
+              <div id="admin-potensi-forms" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: KEPENDUDUKAN, TEMPAT IBADAH & SEKOLAH ==================== -->
+        <div id="admin-panel-kependudukan" class="admin-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-slate-900">Edit Data Kependudukan, Agama, Tempat Ibadah & Sekolah</h3>
+                <p class="text-xs text-slate-500">Tanggal dan jam pembaruan akan otomatis tercatat secara real-time saat tombol Simpan diklik.</p>
+              </div>
+              <button onclick="saveKependudukanData()" id="btn-save-kependudukan" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                <i data-lucide="save" class="w-4 h-4 text-amber-400"></i>
+                <span>Simpan Data Kependudukan & Sarpras</span>
+              </button>
+            </div>
+
+            <!-- Deskripsi & Periode -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Narasi Umum Kependudukan & Mata Pencaharian</label>
+                <textarea id="edit-kpd-deskripsi" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Label Periode Laporan</label>
+                <input type="text" id="edit-kpd-periode" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-semibold" />
+                <p class="text-[11px] text-emerald-700 mt-2">
+                  Terakhir diperbarui: <strong id="admin-kpd-last-updated">-</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- Editor Tabel Jumlah & Mutasi Penduduk -->
+            <div class="pt-4 border-t border-slate-200">
+              <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-desa-primary mb-3">1. Tabel Jumlah & Mutasi Penduduk</h4>
+              <div id="admin-kpd-mutasi-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Editor Tabel Agama & Narasi Kerukunan -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-slate-200">
+              <div class="lg:col-span-7">
+                <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-desa-primary mb-3">2. Tabel Data Agama Penduduk</h4>
+                <div id="admin-kpd-agama-list" class="space-y-2"></div>
+              </div>
+              <div class="lg:col-span-5">
+                <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-desa-primary mb-3">Narasi Kerukunan Beragama</h4>
+                <textarea id="edit-kpd-narasi-agama" rows="8" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm"></textarea>
+              </div>
+            </div>
+
+            <!-- Editor Tempat Ibadah -->
+            <div class="pt-4 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-desa-primary">3. Daftar & Foto Tempat Ibadah (Gereja & Masjid)</h4>
+                <button type="button" onclick="addTempatIbadahItem()" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-desa-primary border border-emerald-200 text-xs font-bold cursor-pointer">
+                  + Tambah Tempat Ibadah
+                </button>
+              </div>
+              <div id="admin-ibadah-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Editor Tabel & Galeri Sarana Pendidikan & Kesehatan -->
+            <div class="pt-4 border-t border-slate-200 space-y-4">
+              <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-amber-800">4. Tabel Rekapitulasi Sarana & Prasarana Publik</h4>
+              <div id="admin-sarpras-table-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+              <div class="flex items-center justify-between pt-2">
+                <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-amber-800">5. Daftar & Foto Sekolah / Posyandu di Watudambo</h4>
+                <button type="button" onclick="addSekolahItem()" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
+                  + Tambah Sekolah / Fasilitas
+                </button>
+              </div>
+              <div id="admin-sekolah-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: EDITOR STRUKTUR PEMERINTAHAN ==================== -->
+        <div id="admin-panel-pemerintahan" class="admin-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-slate-900">Edit Struktur Pemerintahan Desa</h3>
+                <p class="text-xs text-slate-500">Ubah nama, jabatan, status kekosongan, atau unggah foto profil aparatur desa.</p>
+              </div>
+              <button onclick="saveStrukturPemerintahan()" id="btn-save-gov" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                <i data-lucide="save" class="w-4 h-4 text-amber-400"></i>
+                <span>Simpan Struktur Pemerintahan</span>
+              </button>
+            </div>
+
+            <div>
+              <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-desa-primary mb-3">1. Pimpinan Inti Desa (Hukum Tua & Sekretaris Desa)</h4>
+              <div id="admin-gov-inti-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200">
+              <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-desa-primary mb-3">2. Perangkat Desa (Kaur, Staff & Operator)</h4>
+              <div id="admin-gov-lain-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200">
+              <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-amber-700 mb-3">3. Kepala Jaga (Jaga 1 – Jaga 11)</h4>
+              <div id="admin-gov-jaga-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 5: EDITOR BERITA & PENGUMUMAN ==================== -->
+        <div id="admin-panel-berita" class="admin-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-slate-900">Kelola Berita & Pengumuman Desa</h3>
+                <p class="text-xs text-slate-500">Tambah pengumuman baru, edit informasi yang sudah ada, atau hapus berita lama.</p>
+              </div>
+              <button onclick="openAdminNewsForm()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4 text-amber-400"></i>
+                <span>Tambah Berita / Pengumuman</span>
+              </button>
+            </div>
+
+            <div id="admin-news-editor-box" class="hidden p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <h4 id="admin-news-form-title" class="font-heading font-bold text-base text-slate-900">Tambah Berita Baru</h4>
+              <input type="hidden" id="edit-news-id" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Publikasi</label>
+                  <select id="edit-news-kategori" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm">
+                    <option value="pengumuman">Pengumuman</option>
+                    <option value="berita">Berita Desa</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal & Keterangan Waktu/Tempat</label>
+                  <input type="text" id="edit-news-tanggal" placeholder="Contoh: 10 Desember 2026 • Kantor Desa" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Berita / Pengumuman</label>
+                <input type="text" id="edit-news-judul" placeholder="Masukkan judul..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Singkat</label>
+                <textarea id="edit-news-ringkasan" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Isi Lengkap Berita / Pengumuman</label>
+                <textarea id="edit-news-konten" rows="5" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm"></textarea>
+              </div>
+
+              <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="closeAdminNewsForm()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Batal</button>
+                <button type="button" onclick="saveAdminNewsItem()" class="px-5 py-2 rounded-xl bg-desa-primary text-white text-xs font-semibold hover:bg-emerald-800 cursor-pointer">Simpan Berita</button>
+              </div>
+            </div>
+
+            <div id="admin-news-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 6: EDITOR PROFIL & DOKUMENTASI KKT 150 ==================== -->
+        <div id="admin-panel-kkt" class="admin-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-slate-900">Edit Profil Anggota & Dokumentasi Kegiatan KKT UNSRAT 150</h3>
+                <p class="text-xs text-slate-500">Kelola data anggota posko serta foto & keterangan dokumentasi kegiatan pengabdian.</p>
+              </div>
+              <button onclick="saveKKTData()" id="btn-save-kkt" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                <i data-lucide="save" class="w-4 h-4 text-amber-400"></i>
+                <span>Simpan Semua Data KKT 150</span>
+              </button>
+            </div>
+
+            <!-- Dokumentasi Kegiatan KKT -->
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="font-heading font-bold text-base text-slate-900">Galeri Dokumentasi Kegiatan KKT 150 (Foto & Keterangan)</h4>
+                <button type="button" onclick="addKKTDokumentasiItem()" class="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold hover:bg-amber-100 cursor-pointer">
+                  + Tambah Dokumentasi Kegiatan
+                </button>
+              </div>
+              <div id="admin-kkt-dok-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Profil Anggota per Divisi -->
+            <div class="pt-6 border-t border-slate-200 space-y-6">
+              <h4 class="font-heading font-bold text-base text-slate-900">Daftar Anggota Posko KKT UNSRAT 150</h4>
+              <div id="admin-kkt-groups-container" class="space-y-8"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-desa-primary flex items-center justify-center text-amber-400">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block font-heading font-bold text-white text-base">DESA WATUDAMBO</span>
+              <span class="block text-xs text-emerald-400">Pemerintah Desa Resmi</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+            Portal resmi informasi publik, profil desa, data kependudukan, struktur pemerintahan, pengumuman kegiatan, dan layanan pengaduan masyarakat Desa Watudambo.
+          </p>
+          <div class="space-y-2.5 text-xs text-slate-400">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+              <span>Kantor Desa Watudambo, Kec. Kauditan, Kab. Minahasa Utara, Provinsi Sulawesi Utara</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+              <span>Jam Pelayanan Kantor Desa: Senin – Jumat (08.00 – 16.00 WITA)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Tautan Cepat</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm">
+            <li><button onclick="switchMainView('desa', 'beranda')" class="hover:text-amber-400 transition-colors cursor-pointer">Beranda & Sambutan Hukum Tua</button></li>
+            <li><button onclick="switchMainView('desa', 'profil')" class="hover:text-amber-400 transition-colors cursor-pointer">Sejarah, Riwayat & Potensi</button></li>
+            <li><button onclick="switchMainView('desa', 'kependudukan')" class="hover:text-amber-400 transition-colors cursor-pointer">Data Kependudukan & Sarpras</button></li>
+            <li><button onclick="switchMainView('desa', 'pemerintahan')" class="hover:text-amber-400 transition-colors cursor-pointer">Struktur Pemerintahan</button></li>
+            <li><button onclick="openAdminPortal()" class="text-amber-400 hover:text-amber-300 font-medium transition-colors cursor-pointer">Login Admin Perangkat Desa</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4">
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Kolaborasi Digital</h4>
+          <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80">
+            <div class="flex items-center gap-2 text-amber-400 text-xs font-semibold mb-1.5">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              <span>KKT UNSRAT Angkatan 150</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-3">
+              Website ini dirancang dan dikembangkan sebagai program kerja digitalisasi desa oleh Mahasiswa KKT UNSRAT 150 Posko Watudambo.
+            </p>
+            <button onclick="switchMainView('kkt')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 cursor-pointer">
+              <span>Lihat Profil & Dokumentasi KKT 150</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 Pemerintah Desa Watudambo. Hak Cipta Dilindungi.</p>
+        <p class="text-slate-400 font-medium text-center sm:text-right">
+          Dikembangkan oleh <span class="text-amber-400">Mahasiswa KKT UNSRAT 150 Posko Watudambo</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL BACA SELENGKAPNYA (BERITA) ==================== -->
+  <div id="news-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 fade-in">
+      <div class="px-6 py-4 bg-desa-primary text-white flex items-center justify-between">
+        <span id="modal-news-category" class="px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 text-xs font-bold uppercase">Pengumuman</span>
+        <button onclick="closeNewsModal()" class="p-1 rounded-lg hover:bg-white/10 text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-7 max-h-[80vh] overflow-y-auto">
+        <p id="modal-news-date" class="text-xs text-slate-500 mb-2"></p>
+        <h3 id="modal-news-title" class="font-heading text-xl font-bold text-slate-900 mb-4"></h3>
+        <div id="modal-news-body" class="space-y-3 text-sm text-slate-600 leading-relaxed whitespace-pre-line"></div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+          <button onclick="closeNewsModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI PENGADUAN SUKSES ==================== -->
+  <div id="complaint-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200 fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-desa-primary flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-heading text-xl font-bold text-slate-900">Pengaduan Berhasil Tersimpan!</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        Terima kasih, <strong id="ticket-name" class="text-slate-900">Warga</strong>. Laporan Anda telah masuk ke database Pemerintah Desa Watudambo.
+      </p>
+
+      <div class="my-5 p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <span class="block text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Nomor Tiket Pengaduan</span>
+        <span id="ticket-number" class="block font-heading text-lg font-extrabold text-desa-primary mt-1">#WTD-2026-101</span>
+      </div>
+
+      <button onclick="closeComplaintModal()" class="w-full py-3 rounded-xl bg-desa-primary hover:bg-emerald-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+        Selesai
+      </button>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
